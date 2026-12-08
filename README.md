@@ -1,90 +1,80 @@
-# SPLK-2002-Practice-Test-Page
-Vibecoded page | Practica para SPLK  - 2002 Architect Cert
+# splk>practice
 
-# SPLK-2002 — Architect Certification Drill
+Practice questions for three Splunk certification exams, in the browser. No backend, no login, no build step.
 
-> Practice tool for the **Splunk SPLK-2002 Splunk Enterprise Certified Architect** exam.  
-> 90 verified questions · 3 study modes · No backend, no login, no cost.
+[Live site](https://alens19.github.io/SPLK-2002-Practice-Test-Page/)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-orange?style=flat-square)](https://alens19.github.io/splk-drill)
-![Questions](https://img.shields.io/badge/Questions-90-orange?style=flat-square)
-![Passing](https://img.shields.io/badge/Passing%20Score-70%25-green?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+| Exam | Questions |
+|------|-----------|
+| **SPLK-1004** Splunk Core Certified Advanced Power User | 95 |
+| **SPLK-2002** Splunk Enterprise Certified Architect | 90 main + 79 extended |
+| **SPLK-3003** Splunk Core Certified Consultant | 85 |
 
----
+## About the answers
 
-## ✔ Verified Content
+- **SPLK-1004 (95):** from a community study set that records both a stated answer and a community vote. Where the two disagree this bank follows the vote: 18 answers differ from the stated key, and 2 had a tied vote with no majority. Those 20 are labelled where they appear, with the letter the stated key gave. The remaining 75 keep the stated answer, and 35 of those had no vote recorded at all.
+- **SPLK-2002 main (90):** checked against community discussion and Splunk documentation.
+- **SPLK-2002 extended (79):** answered with AI assistance and Splunk documentation. Not verified.
+- **SPLK-3003 (85):** from a community study set whose answer key contained errors. 24 answers were corrected against Splunk documentation and 5 questions are marked as debated.
 
-All answers were cross-validated against the **ExamTopics community forum** and **Splunk's official documentation**. This is an independent community study resource — not affiliated with or endorsed by Splunk Inc.
+Treat everything here as a study aid and check the Splunk documentation before relying on an answer. A few explanations say plainly that the stated key looks wrong or that no option is fully correct; those are worth reading before the exam.
 
----
+## Modes
 
-## 🎯 Study Modes
+| Mode | What it does |
+|------|--------------|
+| Quick drill | 10 random questions, with the answer and the reason after each one |
+| Flashcards | Read the question, reveal the answer, move on. Nothing is scored |
+| Full exam | Every question, timed and scored against a 70% practice target |
+| Review answers | Every question with its answer and explanation, with a text filter |
+| Extended drill / Review extended | SPLK-2002 only: the same, for the extended bank |
 
-| Mode | Description |
-|------|-------------|
-| ⚡ **Quick Drill** | 10 random questions with instant feedback. Best for daily warmup. |
-| ◈ **Flashcards** | All 90 questions, flip to reveal answer. Self-paced review. |
-| ◉ **Full Exam** | All 90 questions scored with timer. Simulates real exam conditions. |
+The 70% target is a convention of this site, not an official pass mark.
 
----
+Keyboard: `A` to `D` select an option and `Enter` checks or moves on. In flashcards, `Space` shows the answer and the arrow keys change card.
 
-## 📚 Topics Covered
+Full exam scores (last 10 per exam) are kept in your browser's `localStorage`. Nothing leaves your device.
 
-- Indexer clustering (replication factor, search factor, multi-site)
-- Search Head Clustering (captain election, deployer, Raft consensus)
-- Forwarder management & deployment server
-- License management & architecture
-- Data pipeline & props.conf / transforms.conf
-- KV Store configuration
-- Monitoring Console & troubleshooting
-- Deployment planning & sizing
-- Performance tuning (pipelines, RAID, hardware specs)
-- Security configuration
-
----
-
-## 📁 Project Structure
+## Files
 
 ```
-splk-drill/
-├── index.html   # App shell & all screens
-├── style.css    # Full design system (dark gradient, Splunk orange)
-└── app.js       # Question bank (90 Qs) + quiz/flashcard/results logic
+index.html          page structure
+style.css           styles (light and dark, follows the system setting)
+app.js              app logic
+questions-1004.js   SPLK-1004 bank: QUESTIONS_1004
+questions-2002.js   SPLK-2002 banks: QUESTIONS and EXTRA_QUESTIONS
+questions-3003.js   SPLK-3003 bank: QUESTIONS_3003
 ```
 
-No frameworks. No npm. No build step. Pure HTML + CSS + JS — loads instantly on any device.
+All six files must sit together in the root of the repository.
 
----
+## Run or deploy
 
-## ⚠️ Disclaimer
+Open `index.html` in a browser, or publish with GitHub Pages: **Settings → Pages → Branch `main` → `/ (root)`**.
 
-This project is a **community study aid**. The questions reflect material circulating in the Splunk certification community and have been verified for accuracy, but this tool does not guarantee exam success. Splunk®, SPLK-2002, and related marks are trademarks of Splunk Inc. This project has no affiliation with Splunk Inc.
-
----
-
-## 🤝 Contributing
-
-Found a wrong answer? Have a question to add? Open a PR or an issue — contributions welcome.
-
-1. Edit the `QUESTIONS` array in `app.js`
-2. Each question follows this format:
+## Question format
 
 ```js
 {
-  q:       "Question text here",
-  opts:    [
-    {k:"A", t:"Option text"},
-    {k:"B", t:"Option text"},
-    {k:"C", t:"Option text"},
-    {k:"D", t:"Option text"}
-  ],
-  ans:     [0],      // 0-based indices of correct answer(s)
-  multi:   false,    // true if "select all that apply"
-  explain: "Why this answer is correct..."
+  q:       "Question text",
+  code:    "optional exhibit, shown in a code block after q",
+  q2:      "optional text shown after the exhibit",
+  opts:    [{k:"A", t:"Option text"}, {k:"B", t:"..."}, {k:"C", t:"..."}, {k:"D", t:"..."}],
+  ans:     [0],        // 0-based indices of the correct option(s)
+  multi:   false,      // true for "select all that apply"
+  explain: "Why the answer is correct",
+  flag:    "corrected" // optional: "corrected" or "debated", with src and note
 }
 ```
 
----
+Text is written to the page as plain text, so `<` and `>` are safe to use in questions and options.
 
-*Made with ☕ for the Splunk community.*
+## Adding an exam
+
+1. Drop a `questions-<code>.js` file in the root that defines one `const` array in the format above.
+2. Add a `<script>` tag for it in `index.html`, before `app.js`.
+3. Add an entry to the `EXAMS` array at the top of `app.js`: `id`, `code`, `name`, `main`, `extra` (or `null`) and a `keyNote()` describing how its answers were sourced.
+
+## Disclaimer
+
+Independent community study aid. It does not guarantee exam results and may contain errors. Splunk and related marks are trademarks of Splunk Inc. This project is not affiliated with or endorsed by Splunk Inc.

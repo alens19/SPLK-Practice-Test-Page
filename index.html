@@ -1,328 +1,136 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#1A1225" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <title>🖥️ SPLK-2002 | Practice Exam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app-bg"></div>
-    <div class="corner-deco"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EDEFF1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15191D">
+  <title>splk&gt; practice exams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <div class="app">
-      <!-- HOME -->
-      <div id="screen-home" class="screen active">
-        <div class="header">
-          <div class="logo">SPLK <span>- 2002</span></div>
-          <div class="tagline">
-            Practice Exam for Splunk Enterprise Architect Certification
-          </div>
-        </div>
+<header class="top">
+  <button type="button" class="brand" id="brand" aria-label="splk practice, back to exam list">splk<span class="chev">&gt;</span>practice</button>
+  <span class="crumb" id="crumb"></span>
+</header>
 
-        <div class="section-label">Select Mode</div>
+<main id="app">
 
-        <div class="modes">
-          <!-- Row 1 -->
-          <div class="mode-card" onclick="startMode('short')">
-            <span class="mode-icon">⚡</span>
-            <div class="mode-title">Quick Drill</div>
-            <div class="mode-desc">
-              10 random questions with instant feedback. Best for daily warmup.
-            </div>
-          </div>
-          <div class="mode-card" onclick="startMode('flash')">
-            <span class="mode-icon">📃</span>
-            <div class="mode-title">Flashcards</div>
-            <div class="mode-desc">
-              All 90 verified questions. Click to reveal the answer. Self-paced
-              review.
-            </div>
-          </div>
-          <div class="mode-card" onclick="startMode('full')">
-            <span class="mode-icon">🗂️</span>
-            <div class="mode-title">Full Exam</div>
-            <div class="mode-desc">
-              All 90 questions, scored with timer. Simulates real exam
-              conditions. Passing: 70%.
-            </div>
-          </div>
-          <!-- Row 2 -->
-          <div class="mode-card mode-card--extra" onclick="startMode('extra')">
-            <span class="mode-icon">🧪</span>
-            <div class="mode-title">AI Extended</div>
-            <div class="mode-desc">
-              10 random questions from the extended bank. AI-assisted answers.
-            </div>
-            <div class="extra-badge">AI-Assisted · Not Verified</div>
-          </div>
-          <div
-            class="mode-card mode-card--review mode-card--extra"
-            onclick="startMode('review-extra')"
-          >
-            <span class="mode-icon">📖</span>
-            <div class="mode-title">Review AI</div>
-            <div class="mode-desc">
-              Browse all 79 AI extended questions with answers and explanations.
-              No quiz.
-            </div>
-            <div class="extra-badge">AI-Assisted · Not Verified</div>
-          </div>
-          <div
-            class="mode-card mode-card--review"
-            onclick="startMode('review-all')"
-          >
-            <span class="mode-icon">📚</span>
-            <div class="mode-title">Review All</div>
-            <div class="mode-desc">
-              Browse all 90 verified questions with correct answers and
-              explanations.
-            </div>
-          </div>
-        </div>
+  <!-- Exam list -->
+  <section id="screen-home" class="screen">
+    <h1>Splunk certification practice</h1>
+    <p class="lede">Pick an exam to study. Everything runs in your browser and nothing is uploaded.</p>
+    <h2 class="stanza">[exams]</h2>
+    <div class="rows" id="exam-list"></div>
+  </section>
 
-        <div class="stats-bar">
-          <div class="stat-item"><strong>90</strong> Verified Qs</div>
-          <div class="stat-item"><strong>79</strong> AI Extended</div>
-          <div class="stat-item"><strong>SPLK-2002</strong></div>
-          <div class="stat-item"><strong>70%</strong> Passing</div>
-        </div>
-
-        <div class="verified-banner">
-          <span class="verified-icon">✔</span>
-          <div>
-            <div class="verified-title">Verified Questions</div>
-            <div class="verified-sub">
-              All answers in the main modes were validated against community
-              discussion forums and official
-              <strong>Splunk</strong> documentation. The
-              <strong>AI Extended</strong> section contains additional questions
-              answered using Splunk docs and AI reasoning — treat them as study
-              aids, not ground truth.
-            </div>
-          </div>
-        </div>
-
-        <!-- Score history for full exam -->
-        <div
-          id="score-history"
-          style="display: none"
-          class="score-history-panel"
-        ></div>
-      </div>
-
-      <!-- QUIZ -->
-      <div id="screen-quiz" class="screen">
-        <div class="quiz-card">
-          <div class="quiz-card-header">
-            <div class="quiz-brand">SPLK <span>- 2002</span></div>
-            <div class="quiz-progress-wrap">
-              <div class="progress-bar">
-                <div class="progress-fill" id="progress-fill"></div>
-              </div>
-            </div>
-            <div class="quiz-meta">
-              <span class="quiz-mode-badge" id="quiz-mode-label"
-                >Full Exam</span
-              >
-              <div class="quiz-timer">
-                <span class="quiz-timer-icon">⏱</span>
-                <span id="timer-display">00:00 Min</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="quiz-card-body">
-            <div class="question-num" id="question-num">Question 1</div>
-            <div class="ai-disclaimer" id="ai-disclaimer">
-              🧪 AI-assisted answer — verify with official Splunk documentation
-              before your exam.
-            </div>
-            <div class="question-text" id="question-text"></div>
-            <div class="multi-hint" id="multi-hint">
-              ▸ Select all that apply
-            </div>
-            <div class="options" id="options-container"></div>
-            <div class="explanation" id="explanation">
-              <strong>Explanation</strong>
-              <span id="explanation-text"></span>
-            </div>
-          </div>
-
-          <div class="quiz-card-footer">
-            <div class="action-row">
-              <button class="btn btn-ghost" onclick="goHome()">Exit</button>
-              <div class="action-right">
-                <button
-                  class="btn btn-primary"
-                  id="btn-check"
-                  onclick="checkAnswer()"
-                  disabled
-                >
-                  Check
-                </button>
-                <button
-                  class="btn btn-primary"
-                  id="btn-next"
-                  onclick="nextQuestion()"
-                  style="display: none"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
-            <div class="shortcuts-hint">
-              ⌨ A–D select &nbsp;·&nbsp; Enter check / next
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FLASHCARDS -->
-      <div id="screen-flash" class="screen">
-        <div class="quiz-header">
-          <div class="section-label">Flashcards</div>
-          <div class="progress-info">
-            Card <strong id="fc-cur">1</strong> / <span id="fc-tot">90</span>
-          </div>
-        </div>
-        <div class="progress-bar" style="margin-bottom: 20px">
-          <div class="progress-fill" id="fc-progress"></div>
-        </div>
-
-        <div class="fc-hint">Click the card to reveal the answer</div>
-
-        <div class="fc-wrapper" onclick="flipCard()">
-          <div class="fc-inner" id="fc-inner">
-            <div class="fc-face fc-front">
-              <div class="fc-label">Question</div>
-              <div class="fc-content" id="fc-question"></div>
-            </div>
-            <div class="fc-face fc-back">
-              <div class="fc-label">Answer</div>
-              <div class="fc-content" id="fc-answer"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fc-nav">
-          <button class="btn btn-ghost" onclick="fcMove(-1)">← Previous</button>
-          <span class="fc-counter" id="fc-counter">001 / 090</span>
-          <button class="btn btn-primary" onclick="fcMove(1)">Next →</button>
-        </div>
-
-        <div class="fc-footer">
-          <button class="btn btn-ghost" onclick="shuffleFlash()">
-            ⇌ Shuffle
-          </button>
-          <button class="btn btn-ghost" onclick="goHome()">← Menu</button>
-        </div>
-      </div>
-
-      <!-- REVIEW SCREEN -->
-      <div id="screen-review" class="screen">
-        <div class="quiz-header">
-          <div class="section-label" id="review-label">Review All</div>
-          <div class="progress-info">
-            <strong id="review-count">90</strong> questions
-          </div>
-        </div>
-
-        <div class="review-search">
-          <input
-            type="text"
-            id="review-filter"
-            placeholder="Filter questions..."
-            oninput="filterReview()"
-          />
-        </div>
-
-        <div id="review-all-list" class="review-all-list"></div>
-
-        <div style="margin-top: 20px; text-align: center">
-          <button class="btn btn-ghost" onclick="goHome()">← Menu</button>
-        </div>
-      </div>
-
-      <!-- RESULTS -->
-      <div id="screen-result" class="screen">
-        <div class="result-header">
-          <div class="score-display" id="score-pct">--</div>
-          <div class="score-label">Score</div>
-          <div class="grade-tag" id="grade-tag">Evaluating</div>
-        </div>
-
-        <div class="result-breakdown" id="result-breakdown"></div>
-
-        <div class="section-label">Review</div>
-        <div class="review-list" id="review-list"></div>
-
-        <div class="result-actions">
-          <button class="btn btn-primary" onclick="retakeSame()">Retake</button>
-          <button class="btn btn-ghost" onclick="goHome()">← Menu</button>
-        </div>
-      </div>
+  <!-- One exam: modes, answer key note, history -->
+  <section id="screen-hub" class="screen" hidden>
+    <button type="button" class="back" id="hub-back">&lt; all exams</button>
+    <h1 id="hub-code"></h1>
+    <p class="lede" id="hub-name"></p>
+    <h2 class="stanza">[modes]</h2>
+    <div class="rows" id="mode-list"></div>
+    <h2 class="stanza">[answer key]</h2>
+    <p class="plain" id="hub-note"></p>
+    <div id="hub-history-wrap" hidden>
+      <h2 class="stanza">[full exam history]</h2>
+      <div class="table" id="hub-history"></div>
     </div>
-    <!-- /app -->
+  </section>
 
-    <!-- Confetti canvas -->
-    <canvas
-      id="confetti-canvas"
-      style="
-        display: none;
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 9998;
-      "
-    ></canvas>
+  <!-- Quiz -->
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="status">
+      <span id="quiz-count"></span>
+      <span id="quiz-timer" class="timer" aria-label="Elapsed time">00:00</span>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="quiz-progress"></div></div>
 
-    <!-- Confetti canvas (fullscreen overlay) -->
-    <canvas
-      id="confetti-canvas"
-      style="
-        display: none;
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 9998;
-      "
-    ></canvas>
+    <div id="quiz-prompt" class="prompt"></div>
+    <p class="hint" id="quiz-multi" hidden>Select all that apply.</p>
+    <div class="opts" id="quiz-opts"></div>
 
-    <div class="ticker">
-      <div class="ticker-track">
-        <span
-          >SPLK-2002 ◈ INDEXER CLUSTERING ◈ SEARCH HEAD CLUSTER ◈ FORWARDER
-          MANAGEMENT ◈ LICENSE SERVER ◈ DEPLOYMENT PLANNING ◈ BTOOL ◈
-          REPLICATION FACTOR ◈ SEARCH FACTOR ◈ PROPS.CONF ◈ INDEXES.CONF ◈
-          MONITORING CONSOLE ◈ CAPTAIN ELECTION ◈ RAFT CONSENSUS ◈ KV STORE ◈
-          MULTISITE CLUSTERING ◈ DATA PIPELINE ◈ BUCKET LIFECYCLE ◈ DIAG FILES ◈
-          UNIVERSAL FORWARDER ◈ PARALLELISM ◈ SITE AFFINITY ◈ SMARTSTORE ◈
-          _CONFIGTRACKER ◈ LICENSE HIERARCHY ◈ SCHEDULER.LOG</span
-        >
-        <span
-          >SPLK-2002 ◈ INDEXER CLUSTERING ◈ SEARCH HEAD CLUSTER ◈ FORWARDER
-          MANAGEMENT ◈ LICENSE SERVER ◈ REPLICATION FACTOR ◈ SEARCH FACTOR ◈
-          MONITORING CONSOLE</span
-        >
-      </div>
+    <div class="why" id="quiz-why" hidden>
+      <h2 class="stanza">[explanation]</h2>
+      <p class="plain" id="quiz-explain"></p>
+      <p class="flagnote" id="quiz-note" hidden></p>
     </div>
 
-    <div class="toast" id="toast"></div>
-    <script src="app.js"></script>
-  </body>
+    <div class="actions">
+      <button type="button" class="btn" id="quiz-exit">Exit</button>
+      <button type="button" class="btn btn-primary" id="quiz-main" disabled>Check answer</button>
+    </div>
+    <p class="keys">Keys: A to D select, Enter checks and moves on.</p>
+    <p class="sr-only" id="quiz-live" aria-live="polite"></p>
+  </section>
+
+  <!-- Flashcards -->
+  <section id="screen-flash" class="screen" hidden>
+    <div class="status">
+      <span id="flash-count"></span>
+      <button type="button" class="linkbtn" id="flash-shuffle">Shuffle</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="flash-progress"></div></div>
+
+    <div id="flash-prompt" class="prompt"></div>
+
+    <div class="why" id="flash-back" hidden>
+      <h2 class="stanza">[answer]</h2>
+      <div id="flash-answer" class="answers"></div>
+      <p class="plain" id="flash-explain"></p>
+      <p class="flagnote" id="flash-note" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="flash-exit">Exit</button>
+      <span class="actions-group">
+        <button type="button" class="btn" id="flash-prev">Previous</button>
+        <button type="button" class="btn" id="flash-next">Next</button>
+        <button type="button" class="btn btn-primary" id="flash-show">Show answer</button>
+      </span>
+    </div>
+    <p class="keys">Keys: Space shows the answer, left and right arrows move between cards.</p>
+  </section>
+
+  <!-- Review list -->
+  <section id="screen-review" class="screen" hidden>
+    <button type="button" class="back" id="review-back">&lt; modes</button>
+    <h1 id="review-title"></h1>
+    <label class="sr-only" for="review-filter">Filter questions</label>
+    <input type="search" id="review-filter" class="filter" placeholder="Filter by word, setting or command" autocomplete="off">
+    <p class="hint" id="review-count"></p>
+    <div id="review-list" class="review"></div>
+  </section>
+
+  <!-- Result -->
+  <section id="screen-result" class="screen" hidden>
+    <p class="score" id="result-score">0%</p>
+    <p class="lede" id="result-verdict"></p>
+    <h2 class="stanza">[result]</h2>
+    <dl class="kv" id="result-kv"></dl>
+    <div class="actions">
+      <button type="button" class="btn" id="result-hub">Back to modes</button>
+      <button type="button" class="btn btn-primary" id="result-retake">Retake</button>
+    </div>
+    <h2 class="stanza">[answers]</h2>
+    <div id="result-list" class="review"></div>
+  </section>
+
+</main>
+
+<footer class="foot">Independent study aid. Not affiliated with or endorsed by Splunk Inc.</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="questions-1004.js"></script>
+<script src="questions-2002.js"></script>
+<script src="questions-3003.js"></script>
+<script src="app.js"></script>
+</body>
 </html>
