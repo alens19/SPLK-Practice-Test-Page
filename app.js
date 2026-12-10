@@ -14,14 +14,16 @@ const EXAMS = [
     code: 'SPLK-1004',
     name: 'Splunk Core Certified Advanced Power User',
     main: QUESTIONS_1004,
-    extra: null,
+    extra: EXTRA_QUESTIONS_1004,
     keyNote(e) {
       const corrected = e.main.filter(q => q.flag === 'corrected').length;
       const debated = e.main.filter(q => q.flag === 'debated').length;
-      return 'These ' + e.main.length + ' questions come from a community study set that records both a stated answer and a ' +
+      return 'The ' + e.main.length + ' main questions come from a community study set that records both a stated answer and a ' +
              'community vote. Where the two disagree, this bank follows the vote: ' + corrected + ' answers differ from the stated key ' +
              'and ' + debated + ' had a tied vote with no majority to follow. Those ' + (corrected + debated) + ' are labelled where they ' +
-             'appear, with the letter the stated key gave. The rest keep the stated answer. Check the documentation before relying on them.';
+             'appear, with the letter the stated key gave. The rest keep the stated answer. ' +
+             'The ' + e.extra.length + ' extended questions were written for this site from Splunk documentation with AI assistance and ' +
+             'are not verified against any answer key. Check the documentation before relying on any of them.';
     }
   },
   {

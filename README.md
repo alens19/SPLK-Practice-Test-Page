@@ -6,13 +6,14 @@ Practice questions for three Splunk certification exams, in the browser. No back
 
 | Exam | Questions |
 |------|-----------|
-| **SPLK-1004** Splunk Core Certified Advanced Power User | 95 |
+| **SPLK-1004** Splunk Core Certified Advanced Power User | 95 main + 50 extended |
 | **SPLK-2002** Splunk Enterprise Certified Architect | 90 main + 79 extended |
 | **SPLK-3003** Splunk Core Certified Consultant | 85 |
 
 ## About the answers
 
-- **SPLK-1004 (95):** from a community study set that records both a stated answer and a community vote. Where the two disagree this bank follows the vote: 18 answers differ from the stated key, and 2 had a tied vote with no majority. Those 20 are labelled where they appear, with the letter the stated key gave. The remaining 75 keep the stated answer, and 35 of those had no vote recorded at all.
+- **SPLK-1004 main (95):** from a community study set that records both a stated answer and a community vote. Where the two disagree this bank follows the vote: 18 answers differ from the stated key, and 2 had a tied vote with no majority. Those 20 are labelled where they appear, with the letter the stated key gave. The remaining 75 keep the stated answer, and 35 of those had no vote recorded at all.
+- **SPLK-1004 extended (50):** written for this site from Splunk documentation with AI assistance, spread across the exam blueprint. Not verified against any answer key.
 - **SPLK-2002 main (90):** checked against community discussion and Splunk documentation.
 - **SPLK-2002 extended (79):** answered with AI assistance and Splunk documentation. Not verified.
 - **SPLK-3003 (85):** from a community study set whose answer key contained errors. 24 answers were corrected against Splunk documentation and 5 questions are marked as debated.
@@ -27,7 +28,7 @@ Treat everything here as a study aid and check the Splunk documentation before r
 | Flashcards | Read the question, reveal the answer, move on. Nothing is scored |
 | Full exam | Every question, timed and scored against a 70% practice target |
 | Review answers | Every question with its answer and explanation, with a text filter |
-| Extended drill / Review extended | SPLK-2002 only: the same, for the extended bank |
+| Extended drill / Review extended | SPLK-1004 and SPLK-2002: the same, for the extended bank |
 
 The 70% target is a convention of this site, not an official pass mark.
 
@@ -38,15 +39,16 @@ Full exam scores (last 10 per exam) are kept in your browser's `localStorage`. N
 ## Files
 
 ```
-index.html          page structure
-style.css           styles (light and dark, follows the system setting)
-app.js              app logic
-questions-1004.js   SPLK-1004 bank: QUESTIONS_1004
-questions-2002.js   SPLK-2002 banks: QUESTIONS and EXTRA_QUESTIONS
-questions-3003.js   SPLK-3003 bank: QUESTIONS_3003
+index.html                   page structure
+style.css                    styles (light and dark, follows the system setting)
+app.js                       app logic
+questions-1004.js            SPLK-1004 main bank: QUESTIONS_1004
+questions-1004-extended.js   SPLK-1004 extended bank: EXTRA_QUESTIONS_1004
+questions-2002.js            SPLK-2002 banks: QUESTIONS and EXTRA_QUESTIONS
+questions-3003.js            SPLK-3003 bank: QUESTIONS_3003
 ```
 
-All six files must sit together in the root of the repository.
+All seven files must sit together in the root of the repository.
 
 ## Run or deploy
 
